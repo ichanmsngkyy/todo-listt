@@ -1,0 +1,368 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f6f8fc;
+  color: #172033;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 3.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #dfe5ef;
+  box-shadow: 0 8px 24px rgba(28, 44, 74, 0.06);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #1f2a44;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: #e8f0ff;
+  color: #2563eb;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 1.5rem 3.5rem 3rem;
+}
+
+.project-panel,
+.todo-panel {
+  min-height: 680px;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #dfe5ef;
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(28, 44, 74, 0.08);
+}
+
+.project-panel h2,
+.todo-panel h2 {
+  margin-top: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e5eaf3;
+}
+
+.panel-header h2 {
+  margin: 0;
+  margin-right: auto;
+  font-size: 1.45rem;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+
+button:hover {
+  background: #1d4ed8;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.panel-header button,
+#project-list button {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+#project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.project-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid #dfe5ef;
+  border-radius: 14px;
+  background: #fbfcff;
+}
+
+.project-item > button:first-child {
+  justify-self: stretch;
+  overflow: hidden;
+  background: transparent;
+  color: #172033;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.project-item > button:first-child:hover {
+  background: #eef4ff;
+}
+
+.project-item > button:nth-child(2) {
+  width: 2.5rem;
+  padding: 0.75rem 0;
+  background: #eef4ff;
+  color: #2563eb;
+  box-shadow: none;
+}
+
+.project-menu {
+  position: absolute;
+  top: 3.4rem;
+  right: 0.6rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 120px;
+  padding: 0.5rem;
+  border: 1px solid #dfe5ef;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(28, 44, 74, 0.16);
+}
+
+.project-menu[hidden] {
+  display: none;
+}
+
+.project-menu button {
+  padding: 0.6rem 0.75rem;
+  background: transparent;
+  color: #172033;
+  text-align: left;
+  box-shadow: none;
+}
+
+.project-menu button:hover {
+  background: #eef4ff;
+}
+
+.todo-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+dialog {
+  width: min(520px, calc(100vw - 2rem));
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  box-shadow: 0 24px 70px rgba(28, 44, 74, 0.28);
+}
+
+dialog::backdrop {
+  background: rgba(23, 32, 51, 0.28);
+}
+
+dialog form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem;
+}
+
+dialog form h3 {
+  margin: 0;
+}
+
+dialog label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+dialog input,
+dialog select,
+dialog textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cfd8e8;
+  border-radius: 10px;
+  font: inherit;
+}
+
+dialog button {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.todo-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+#todo-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.todo-form h3 {
+  margin: 0;
+}
+
+.todo-form label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.todo-form input,
+.todo-form select,
+.todo-form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.todo-form button {
+  justify-self: start;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem 0.85rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid #dfe5ef;
+  border-radius: 14px;
+  background: #fbfcff;
+}
+
+.todo-item h3 {
+  grid-column: 2;
+  margin: 0;
+}
+
+.todo-item p {
+  grid-column: 2;
+  margin: 0.25rem 0;
+  color: #53627a;
+}
+
+.todo-details {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5eaf3;
+}
+
+.todo-details[hidden] {
+  display: none;
+}
+
+.todo-details p {
+  grid-column: auto;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+}
+
+.todo-item button {
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+
+.todo-toggle {
+    grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: center;
+  display: grid;
+    justify-self: end;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #2563eb;
+  box-shadow: none;
+}
+
+.todo-toggle svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms ease;
+}
+
+.todo-toggle.is-open svg {
+  transform: rotate(180deg);
+}
+
+.todo-toggle:hover {
+  background: #dbeafe;
+  box-shadow: none;
+}
+
+.todo-item button:last-child {
+  background: #eef2f7;
+  color: #334155;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    padding: 1rem;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .project-panel,
+  .todo-panel {
+    min-height: auto;
+  }
+}
